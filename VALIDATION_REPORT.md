@@ -45,9 +45,9 @@ All validation checks have been completed successfully. The notebook is ready fo
 
 ### Target Variable Analysis
 - ✅ Class distribution visualization (count plot, pie chart)
-- ✅ Class balance metrics (50:50 split)
-- ✅ Imbalance ratio calculation (1.00:1)
-- ✅ No class imbalance warning needed
+- ⚠️ Class balance metrics (≈80% low risk / 20% high risk)
+- ✅ Imbalance ratio calculation (≈3.97:1)
+- ⚠️ Imbalance warning documented; recommend stratified splits + class weights/SMOTE
 
 ### Feature Analysis
 - ✅ Distribution visualizations (histograms with KDE)
@@ -59,7 +59,7 @@ All validation checks have been completed successfully. The notebook is ready fo
 
 ### Model Evaluation
 - ✅ Train-test performance comparison
-- ✅ Overfitting detection (Random Forest: 11.43% gap, CatBoost: 4.04% gap, Gradient Boosting: 5.25% gap)
+- ✅ Overfitting detection (Random Forest: 11.43% gap, CatBoost: 5.29% gap, Gradient Boosting: 3.64% gap)
 - ✅ Cross-validation analysis (5-fold CV)
 - ✅ Confusion matrices for all models
 - ✅ Classification reports with per-class metrics
@@ -79,15 +79,15 @@ All validation checks have been completed successfully. The notebook is ready fo
 | Model | Train Acc | Test Acc | Gap | Overfitting? |
 |-------|-----------|----------|-----|--------------|
 | Random Forest | 100.00% | 88.57% | 11.43% | ⚠️ YES |
-| CatBoost | 92.18% | 88.14% | 4.04% | ✅ No |
-| Gradient Boosting | 93.25% | 88.00% | 5.25% | ⚠️ YES |
+| CatBoost | 93.43% | 88.14% | 5.29% | ⚠️ Borderline |
+| Gradient Boosting | 91.64% | 88.00% | 3.64% | ✅ No |
 
 ### Recommendations
-1. **Priority 1:** Address Random Forest overfitting through regularization
-2. **Priority 2:** Optimize CatBoost hyperparameters
-3. **Priority 3:** Feature engineering (interactions and ratios)
-4. **Priority 4:** Ensemble methods (voting classifier)
-5. **Priority 5:** Advanced validation (nested CV)
+1. **Priority 1:** Address class imbalance with stratified CV, class weights, or SMOTE
+2. **Priority 2:** Regularize Random Forest to reduce the 11.43% gap
+3. **Priority 3:** Re-tune CatBoost with imbalance handling (current gap ~5.29%)
+4. **Priority 4:** Feature engineering (interactions and ratios)
+5. **Priority 5:** Ensemble methods (voting classifier) after imbalance mitigation
 
 ---
 
@@ -148,8 +148,8 @@ The notebook is now ready for:
    - Expected impact estimated
 
 4. **Model Deployment**
-   - CatBoost recommended for production
-   - Generalization gap acceptable (4.04%)
+   - Gradient Boosting currently generalizes best (3.64% gap); CatBoost close (5.29%)
+   - Deploy with class weights/SMOTE and monitor high-risk recall
    - Performance metrics documented
 
 ---

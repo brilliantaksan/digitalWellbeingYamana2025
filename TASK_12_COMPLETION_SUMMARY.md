@@ -47,9 +47,9 @@ Perform final validation and cleanup of the EDA and Overfitting Analysis noteboo
 - **Action:** Verified comprehensive documentation is present
 - **Documentation Includes:**
   - Complete EDA & Overfitting Summary section
-  - Data imbalance findings (50:50 balanced)
+  - Target imbalance findings (~80% low risk / 20% high risk)
   - Feature recommendations with reasoning
-  - Overfitting analysis (RF: 11.43%, CB: 4.04%, GB: 5.25%)
+  - Overfitting analysis (RF: 11.43%, CB: 5.29%, GB: 3.64%)
   - Cross-validation results
   - Confusion matrix insights
   - 5 prioritized improvement ideas
@@ -85,18 +85,18 @@ Perform final validation and cleanup of the EDA and Overfitting Analysis noteboo
 
 **Model Performance:**
 - Best Test Accuracy: 88.57% (Random Forest)
-- Best Generalization: 88.14% (CatBoost, 4.04% gap)
+- Best Generalization: 88.00% (Gradient Boosting, 3.64% gap)
 - Overfitting Detected: Random Forest (11.43% gap)
 
 **Dataset Quality:**
-- Perfect class balance (50:50)
+- Target imbalance (~80% low risk / 20% high risk)
 - No missing values
 - 24 well-distributed features
 - 3,500 samples
 
 **Recommendations:**
 1. Regularize Random Forest to reduce overfitting
-2. Optimize CatBoost hyperparameters
+2. Handle class imbalance (class weights/SMOTE) and optimize CatBoost/GB
 3. Engineer interaction and ratio features
 4. Implement ensemble methods
 5. Use nested cross-validation
@@ -148,10 +148,10 @@ Perform final validation and cleanup of the EDA and Overfitting Analysis noteboo
 Complete EDA and overfitting analysis for mental health prediction
 
 - Added comprehensive data quality assessment
-- Analyzed target variable distribution (50:50 balanced)
+- Analyzed target variable distribution (~80:20 imbalance)
 - Performed feature distribution and correlation analysis
 - Detected overfitting in Random Forest (11.43% gap)
-- Identified CatBoost as best generalizing model (4.04% gap)
+- Gradient Boosting currently generalizes best (3.64% gap); CatBoost gap ~5.29%
 - Generated confusion matrices and classification reports
 - Performed 5-fold cross-validation analysis
 - Documented findings with actionable recommendations

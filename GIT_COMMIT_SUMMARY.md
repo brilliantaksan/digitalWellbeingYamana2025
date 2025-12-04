@@ -62,10 +62,10 @@
 Complete EDA and overfitting analysis for mental health prediction
 
 - Added comprehensive data quality assessment
-- Analyzed target variable distribution (50:50 balanced)
+- Analyzed target variable distribution (~80:20 imbalance)
 - Performed feature distribution and correlation analysis
 - Detected overfitting in Random Forest (11.43% gap)
-- Identified CatBoost as best generalizing model (4.04% gap)
+- Gradient Boosting currently generalizes best (3.64% gap); CatBoost gap ~5.29%
 - Generated confusion matrices and classification reports
 - Performed 5-fold cross-validation analysis
 - Documented findings with actionable recommendations
@@ -92,9 +92,9 @@ Next phase: Hyperparameter optimization and feature engineering.
 - ✅ Git repository setup and initial commit
 
 ### Key Findings
-- **Best Model:** Random Forest (88.57% test accuracy)
-- **Best Generalization:** CatBoost (4.04% overfitting gap)
-- **Dataset Quality:** Excellent (50:50 balance, no missing values)
+- **Best Model:** Random Forest (88.57% test accuracy, but overfits)
+- **Best Generalization:** Gradient Boosting (3.64% gap; CatBoost 5.29%)
+- **Dataset Quality:** Clean data, but imbalanced target (~80/20)
 - **Overfitting Detected:** Random Forest (11.43% gap)
 
 ### Next Phase
